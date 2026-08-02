@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Teaching Chatbot</title>
+</head>
+<body src="img.jpg" >
+    <div class="chat-container">
+        <div class="header">
+            <h3>PYTHON TEACHING CHATBOT</h3>
+        </div>
+        <div id="chatbox"></div>
+        <div class="input-container">
+            <input id="userInput" type="text" placeholder="Ask me about Python basics..." onkeypress="if(event.key === 'Enter') sendMessage()">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+        
+    </div>
+</body>
+</html>
+<style>
+    body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100%;
+    margin: 0;
+    background-image: url("img.jpg");
+    background-repeat: no-repeat;
+    background-size:cover; 
+    background-position: center;   
+    opacity: 0.8;
+    
+    
+  
+}
+.header {
+    background: linear-gradient(90deg, rgb(81, 135, 167), rgb(28, 109, 152)); /* Gradient for a vibrant look */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 0;
+    text-align: center;
+    position: relative;
+    font-style: italic;
+    height: 60px; /* Slightly increased height for balance */
+    color: rgb(247, 248, 252);
+    font-size: 1.5rem;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    border-radius: 8px; /* Rounded corners for a modern feel */
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Soft border for elegance */
+}
+
+.chatbot header h2 {
+    color: #5f1eaa;
+    font-size: 1.4rem;
+}
+.chat-container {
+    background-color: white;
+    padding:  20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 400px;
+    position: right;
+    margin-left: auto;
+    margin-right: 70px;
+
+}
+
+  
+
+
+#chatbox {
+    height: 400px;
+    overflow-y: auto;
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    
+    display: flex;
+    flex-direction: column; /* Messages stacked vertically */
+    gap: 10px; /* Spacing between messages */
+    background-color: #f7f9fc; /* Light background */
+}
+
+/* User message styles */
+.user {
+    background-color: #84e9e9; /* Light green for user */
+    align-self: flex-end; /* Right align */
+    padding: 10px;
+    border-radius: 15px 15px 0px 15px;
+    max-width: 70%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    font-family: Arial, sans-serif;
+    word-wrap: break-word; /* Ensure text wraps */
+}
+
+/* Bot message styles */
+.bot {
+    background-color: #adb2b8; /* Light blue for bot */
+    align-self: flex-start; /* Left align */
+    padding: 10px;
+    border-radius: 15px 15px 15px 0px;
+    max-width: 70%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    font-family: Arial, sans-serif;
+    word-wrap: break-word; /* Ensure text wraps */
+}
+
+
+
+
+.input-container {
+    display: flex;
+    align-items: center;
+}
+
+#userInput {
+    width: calc(100% - 60px);
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    margin-right: 10px;
+}
+
+button {
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+</style>
+<script>
+    
+function sendMessage() {
+    const userInput = document.getElementById('userInput').value;
+    if (userInput.trim() !== '') {
+        displayMessage('User', userInput);
+        generateResponse(userInput);
+        document.getElementById('userInput').value = '';
+    }
+}
+
+function displayMessage(sender, message) {
+    const chatbox = document.getElementById('chatbox');
+    const messageElement = document.createElement('div');
+    messageElement.classList.add(sender.toLowerCase());
+    
+    if (sender === 'User') {
+        messageElement.innerHTML = `<span style="margin-right: 8px;">👤</span>${message}`;
+    } else {
+        messageElement.innerHTML = `<span style="margin-right: 8px;">🤖</span>${message}`;
+    }
+    
+    chatbox.appendChild(messageElement);
+    chatbox.scrollTop = chatbox.scrollHeight;
+}
+
+function generateResponse(userInput) {
+    const response = getBotResponse(userInput);
+    setTimeout(() => displayMessage('Bot', response), 1000);
+}
+
+function goHome() {
+    const chatbox = document.getElementById('chatbox');
+    chatbox.innerHTML = '<div>Welcome back to the home screen! Start chatting about Python basics.</div>';
+}
+
+function endChat() {
+    const chatbox = document.getElementById('chatbox');
+    chatbox.innerHTML = '<div>Chat ended. Refresh the page to start again!</div>';
+    document.querySelector('.input-container').style.display = 'none';
+    document.querySelector('.button-container').style.display = 'none';
+}
+
+function getBotResponse(input) {
+    input = input.toLowerCase();
+    let response = '';
+
+    switch (input) {
+        case 'hello':
+        case 'Hello':
+        case 'Hi':
+        case 'Hie':
+        case 'hi':
+        case 'hii':
+        case 'hie':
+        case 'Hii':
+            response = 'Hello! How can I help you with Python today?';
+            break;
+        
+        case 'what is python':
+        case 'What is python?':
+        case 'what is python?':
+        case 'What is python':
+        case 'python':
+        case 'Python':
+            response = 'Python is a high-level, interpreted programming language known for its simplicity, readability, and versatility. It is widely used in web development, data science, artificial intelligence, scientific computing, and more.';
+            break;
+       
+        case 'who created python?':
+        case 'who invented python?':
+        case 'Who created python?':
+        case 'Who invented python?':
+        case 'who created python':
+        case 'who invented python':
+        case 'Who created python':
+        case 'Who invented python':
+        case 'what is history of python':
+        case 'What is history of python':
+        case 'history of python':
+        case 'History of python':
+            response = 'Python was created by Guido van Rossum, and first released on February 20, 1991.'
+            break;
+
+        case 'variables':
+        case 'Variables':
+        case 'variables in python':
+        case 'Variables in python':
+        case 'Python variables':
+        case 'python variables':
+        case 'what are the variables in python?':
+        case 'What are the variables in python?':
+        case 'what are the variables in python':
+        case 'What are the variables in python':
+        case 'what are variables in python?':
+        case 'What are variables in python?':
+        case 'what are variables in python':
+        case 'What are variables in python':
+            response = 'In Python, variables are used to store data. You can create a variable by assigning a value to a name using the equal sign. For example:\n```python\nx = 5\ny = "Hello, World!"\n```';
+            break;
+
+        case 'data types':
+        case 'Data types':
+        case 'data types in python':
+        case 'Data types in python':
+        case 'Python data types':
+        case 'python data types':
+        case 'what are the data types in python?':
+        case 'What are the data types in python?':
+        case 'what are the data types in python':
+        case 'What are the data types in python':
+        case 'what are data types in python?':
+        case 'What are data types in python?':
+        case 'what are data types in python':
+        case 'What are data types in python':
+            response = 'Python has several built-in data types, including integers, floats, strings, lists, tuples, sets, and dictionaries. Each data type serves a different purpose and has different properties.\n\nExample:\n```python\nint_var = 10\nfloat_var = 10.5\nstr_var = "Hello"\nlist_var = [1, 2, 3]\ntuple_var = (1, 2, 3)\nset_var = {1, 2, 3}\ndict_var = {"key": "value"}\n```';
+            break;
+
+        case 'functions':
+        case 'Functions':
+        case 'functions in python':
+        case 'Functions in python':
+        case 'Python functions':
+        case 'python functions':
+        case 'what are the functions in python?':
+        case 'What are the functions in python?':
+        case 'what are the functions in python':
+        case 'What are the functions in python':
+        case 'what are functions in python?':
+        case 'What are functions in python?':
+        case 'what are functions in python':
+        case 'What are functions in python':
+            response = 'Functions in Python are defined using the `def` keyword. A function is a block of code that performs a specific task and can be reused. Here\'s an example:\n```python\ndef greet(name):\n    return "Hello, " + name\n\nprint(greet("Alice"))\n```';
+            break;
+
+        case 'loops':
+        case 'Loops':
+        case 'loops in python':
+        case 'Loops in python':
+        case 'Python loops':
+        case 'python loops':
+        case 'what are the loops in python?':
+        case 'What are the loops in python?':
+        case 'what are the loops in python':
+        case 'What are the loops in python':
+        case 'what are loops in python?':
+        case 'What are loops in python?':
+        case 'what are loops in python':
+        case 'What are loops in python':
+        case 'iterative statements':
+        case 'Iterative statements':
+        case 'what are iterative statements in python':
+        case 'What are iterative statements in python':
+        case 'what are iterative statements in python?':
+        case 'What are iterative statements in python?':
+        case 'what are the iterative statements in python':
+        case 'What are the iterative statements in python':
+        case 'what are the iterative statements in python?':
+        case 'What are the iterative statements in python?':
+            response = 'Python has several types of loops, including `for` loops,`do-while` and `while` loops. Here are examples of each:\n\nFor loop:\n```python\nfor i in range(5):\n    print(i)\n```\n\nWhile loop:\n```python\ni = 0\nwhile i < 5:\n    print(i)\n    i += 1\n```';
+            break;
+
+        case 'conditionals':
+        case 'conditional statements':
+        case 'conditional statements in python':
+        case 'Conditional statements in python':
+        case 'Python conditional statements':
+        case 'python conditional statements':
+        case 'what are the conditional statements in python?':
+        case 'What are the conditional statements in python?':
+        case 'what are the conditional statements in python':
+        case 'What are the conditional statements in python':
+        case 'what are conditional statements in python?':
+        case 'What are conditional statements in python?':
+        case 'what are conditional statements in python':
+        case 'What are conditional statements in python':
+            response = 'Python uses `if`, `elif`, and `else` for conditional statements. Here\'s an example:\n```python\nx = 10\nif x > 0:\n    print("Positive")\nelif x == 0:\n    print("Zero")\nelse:\n    print("Negative")\n```';
+            break;
+        
+        case 'lists':
+        case 'what are lists':
+        case 'what are lists?':
+        case 'Lists':
+        case 'What are lists':
+        case 'What are lists?':
+        case 'what are lists in python':
+        case 'What are lists in python':
+        case 'what are lists in python?':
+        case 'What are lists in python?':
+        case 'What is list':
+        case 'what is list':
+        case 'What is list?':
+        case 'what is list?':
+        case 'list in python':
+        case 'List in python':
+        case 'list in python?':
+        case 'List in python?':
+        case 'python list':
+        case 'Python list':
+        case 'list':
+        case 'List':
+            response = 'Lists in Python are used to store multiple items in a single variable. Lists are created using square brackets, and they are ordered, changeable, and allow duplicate values.\n\nExample:\n```python\nmy_list = [1, 2, 3, 4, 5]\nprint(my_list)\n```';
+            break;
+
+        case 'dictionaries':
+        case 'what are dictionaries':
+        case 'what are dictiionaries?':
+        case 'Dictionaries':
+        case 'What are dictionaries':
+        case 'What are dictionaries?':
+        case 'what are dictionaries in python':
+        case 'What are dictionaries in python':
+        case 'what are dictionaries in python?':
+        case 'What are dictionaries in python?':
+        case 'What is dictionary':
+        case 'what is dictionary':
+        case 'What is dictionary?':
+        case 'what is dictionary?':
+        case 'dictionary in python':
+        case 'Dictionary in python':
+        case 'dictionary in python?':
+        case 'Dictionary in python?':
+        case 'Python dictionary':
+        case 'python dictionary':
+        case 'Python dictionaries':
+        case 'python dictionaries':
+        case 'dictionary':
+        case 'Dictionary':
+            response = 'Dictionaries in Python are used to store data values in key-value pairs. Dictionaries are created using curly braces, and they are unordered, changeable, and do not allow duplicates.\n\nExample:\n```python\nmy_dict = {"name": "Alice", "age": 25}\nprint(my_dict)\n```';
+            break;
+
+        case 'operators':
+        case 'what are operators':
+        case 'what are operators?':
+        case 'Operators':
+        case 'What are operators':
+        case 'What are operators?':
+        case 'what are operators in python':
+        case 'What are operators in python':
+        case 'what are operators in python?':
+        case 'What are operators in python?':
+        case 'What is operator':
+        case 'what is operator':
+        case 'What is operator?':
+        case 'what is operator?':
+        case 'operators in python':
+        case 'Operators in python':
+        case 'operators in python?':
+        case 'Operators in python?':
+        case 'operator':
+        case 'Operator':
+        case 'Python operators':
+        case 'python operators':
+            response = 'Python supports various types of operators, including arithmetic, comparison, logical, and assignment operators.\n\nExamples:\n\nArithmetic Operators:\n```python\nx = 10\ny = 5\nprint(x + y)  # Addition\nprint(x - y)  # Subtraction\nprint(x * y)  # Multiplication\nprint(x / y)  # Division\n```\n\nComparison Operators:\n```python\nx = 10\ny = 5\nprint(x > y)  # Greater than\nprint(x < y)  # Less than\nprint(x == y)  # Equal to\n```\n\nLogical Operators:\n```python\nx = True\ny = False\nprint(x and y)  # Logical AND\nprint(x or y)  # Logical OR\nprint(not x)  # Logical NOT\n```\n\nAssignment Operators:\n```python\nx = 10\nx += 5  # Equivalent to x = x + 5\nprint(x)\n```';
+            break;
+        
+        case 'classes':
+        case 'what are classes':
+        case 'what are classes?':
+        case 'Classes':
+        case 'What are classes':
+        case 'What are classes?':
+        case 'what are classes in python':
+        case 'What are classes in python':
+        case 'what are classes in python?':
+        case 'What are classes in python?':
+        case 'What is class':
+        case 'what is class':
+        case 'What is class?':
+        case 'what is class?':
+        case 'classes in python':
+        case 'Classes in python':
+        case 'classes in python?':
+        case 'Classes in python?':
+        case 'Python classes':
+        case 'python classes':
+        case 'class':
+        case 'Class':
+            response = 'Classes in Python are used to create user-defined data structures. A class is a blueprint for creating objects, and it defines properties and behaviors.\n\nExample:\n```python\nclass Person:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\n    def greet(self):\n        return "Hello, my name is " + self.name\n\np = Person("Alice", 25)\nprint(p.greet())\n```';
+            break;
+
+        case 'modules':
+        case 'what are modules':
+        case 'what are modules?':
+        case 'Modules':
+        case 'What are modules':
+        case 'What are modules?':
+        case 'what are modules in python':
+        case 'What are modules in python':
+        case 'what are modules in python?':
+        case 'What are modules in python?':
+        case 'What is module':
+        case 'what is module':
+        case 'What is module?':
+        case 'what is module?':
+        case 'modules in python':
+        case 'Modules in python':
+        case 'modules in python?':
+        case 'Modules in python?':
+        case 'python modules':
+        case 'Python modules':
+        case 'module':
+        case 'Module':
+            response = 'Modules in Python are files containing Python code. They can define functions, classes, and variables that you can include in your project. You can import a module using the `import` keyword.\n\nExample:\n```python\nimport math\nprint(math.sqrt(16))\n```';
+            break;
+
+        case 'exceptions':
+        case 'Exceptions':
+        case 'exception':
+        case 'Exception':
+        case 'what are exceptions?':
+        case 'What are exceptions?':
+        case 'what are exceptions':
+        case 'What are exceptions':
+        case 'What is exception handling':
+        case 'what is exception handling':
+        case 'What is exception handling?':
+        case 'what is exception handling?':
+        case 'What is exception handling in python':
+        case 'what is exception handling in python':
+        case 'What is exception handling in python?':
+        case 'what is exception handling in python?':
+        case 'what is exception':
+        case 'What is exception':
+        case 'what is exception?':
+        case 'What is exception?':
+            response = 'Exceptions in Python are used to handle errors that occur during program execution. You can use `try`, `except`, `else`, and `finally` blocks to handle exceptions.\n\nExample:\n```python\ntry:\n    x = 1 / 0\nexcept ZeroDivisionError:\n    print("Cannot divide by zero")\n```';
+            break;
+
+        case 'file handling':
+        case 'File handling':
+        case 'What is file handling':
+        case 'what is file handling':
+        case 'What is file handling?':
+        case 'what is file handling?':
+        case 'What is file handling in python':
+        case 'what is file handling in python':
+        case 'What is file handling in python?':
+        case 'what is file handling in python?':
+            response = "File handling in Python streamlines tasks like reading, writing, appending, and managing text or binary files, offering modes like 'r', 'w', 'a', and 'r+' to suit different operations, while the with statement ensures resource safety and simplifies file management by automating closure.";
+            break;
+
+        case 'what is oop':
+        case 'What is OOP':
+        case 'what is oop?':
+        case 'What is OOP?':
+        case 'OOP':
+        case 'oop':
+        case 'what is the concept of oop':
+        case 'What is the concept of oop':
+        case 'what is the concept of OOP':
+        case 'What is the concept of OOP':
+        case 'what is the concept of oop?':
+        case 'What is the concept of oop?':
+        case 'what is the concept of OOP?':
+        case 'What is the concept of OOP?':      
+            response = 'Object-Oriented Programming, or OOP, is a paradigm focused on objects that combine data and methods. A class serves as a blueprint to create objects, which are instances representing real-world entities. Encapsulation ensures data security by bundling attributes and restricting access to certain elements. Inheritance allows a class to derive properties and behaviors from another class, fostering reusability. Polymorphism provides flexibility by enabling a single interface to operate on various types or allowing methods to act differently depending on the context. Abstraction simplifies complexity by exposing only essential functionalities while concealing implementation details. OOP enhances code organization, scalability, and maintainability, making it a fundamental approach in modern programming.';
+            break;
+
+        case 'class and object':
+        case 'classes and objects':
+        case 'what are classes and objects in python?':
+        case 'What are classes and objects in python?':
+        case 'what are the classes and objects in python?':
+        case 'What are the classes and objects in python?':
+        case 'what are classes and objects in python':
+        case 'What are classes and objects in python':
+        case 'what are the classes and objects in python':
+        case 'What are the classes and objects in python':
+            response = 'In Python, a class defines the structure and behavior of objects. Objects are instances of classes.\nExample:\n```python\nclass Dog:\n    def __init__(self, name):\n        self.name = name\n\nd = Dog("Buddy")\nprint(d.name)\n```';
+            break;
+
+        case 'inheritance':
+        case 'what is inheritance':
+        case 'what is inheritance?':
+        case 'Inheritance':
+        case 'What is inheritance':
+        case 'What is inheritance?':
+            response = 'Inheritance allows a class (child) to inherit properties and methods from another class (parent).\nExample:\n```python\nclass Animal:\n    def speak(self):\n        print("Animal speaks")\n\nclass Dog(Animal):\n    pass\n\nmy_dog = Dog()\nmy_dog.speak()\n```';
+            break;
+
+        case 'polymorphism':
+        case 'what is polymorphism':
+        case 'Polymorphism':
+        case 'What is polymorphism':
+        case 'what is polymorphism?':
+        case 'What is polymorphism?':
+            response = 'Polymorphism allows different objects to use the same interface.\nExample:\n```python\nclass Cat:\n    def speak(self):\n        print("Meow")\n\nclass Dog:\n    def speak(self):\n        print("Woof")\n\nfor animal in [Cat(), Dog()]:\n    animal.speak()\n```';
+            break;
+
+        case 'encapsulation':
+        case 'what is encapsulation':
+        case 'Encapsulation':
+        case 'What is encapsulation':
+        case 'what is encapsulation?':
+        case 'What is encapsulation?':
+            response = 'Encapsulation hides details from the outside world. Use private attributes (`__attr`) for encapsulation.\nExample:\n```python\nclass Example:\n    def __init__(self):\n        self.__private = "Hidden"\n\nobj = Example()\n```';
+            break;
+
+        case 'abstraction':
+        case 'what is abstraction':
+        case 'Abstraction':
+        case 'What is abstraction':
+        case 'what is abstraction?':
+        case 'What is abstraction?':
+            response = 'Abstraction hides implementation details and only shows functionality. It can be achieved using abstract classes in Python.';
+            break;
+
+        case 'decorators':
+        case 'what is decorators':
+        case 'Decorators':
+        case 'What are decorators':
+        case 'what are decorators?':
+        case 'What are decorators?':
+            response = 'Decorators in Python are functions that modify other functions or methods. Example:\n```python\ndef decorator(func):\n    def wrapper():\n        print("Before")\n        func()\n        print("After")\n    return wrapper\n\n@decorator\ndef say_hello():\n    print("Hello")\nsay_hello()\n```';
+            break;
+
+        case 'Basics of python language':
+        case 'basics of python language':
+        case 'what are the basics of python':
+        case 'What are the basics of python':
+        case 'what are the basics of python?':
+        case 'What are the basics of python?':
+        case 'basics of python':
+        case 'Basics of python':
+        case 'Python basics':
+        case 'python basics':
+        case 'Python language basics':
+        case 'python language basics':
+        case 'why choose python':
+        case 'Why choose python':
+        case 'why choose python?':
+        case 'Why choose python?':
+        case 'why choose python as a programming language':
+        case 'Why choose python as a programming language':
+        case 'why choose python as a programming language?':
+        case 'Why choose python as a programming language?':
+        case 'Python language':
+        case 'python language':
+        case 'tell me something about python':
+        case 'Tell me something about python':
+            response = "Python is a versatile and beginner-friendly programming language known for its simplicity and readability. It is an interpreted, high-level language that supports multiple programming paradigms, including procedural, object-oriented, and functional programming. Python uses indentation to define code blocks, emphasizing clean and organized code. It comes with an extensive standard library and a vast ecosystem of third-party packages, making it suitable for various applications such as web development, data analysis, artificial intelligence, and automation. Its user-friendly syntax allows developers to focus on problem-solving rather than the intricacies of the language, making Python an excellent choice for both newcomers and experienced programmers.";
+            break;
+
+        case 'what are the components of oop':
+        case 'What are the components of oop':
+        case 'what are the components of oop?':
+        case 'What are the components of oop?':
+        case 'what are the components of OOP':
+        case 'What are the components of OOP':
+        case 'what are the components of OOP?':
+        case 'What are the components of OOP?':
+        case 'OOP include which concepts?':
+        case 'oop include which concepts?':
+        case 'which concepts are included in oop?':
+        case 'Which concepts are included in oop?':
+        case 'which concepts are included in OOP?':
+        case 'Which concepts are included in OOP?':
+        case 'which concepts are included in oop':
+        case 'Which concepts are included in oop':
+        case 'which concepts are included in OOP':
+        case 'Which concepts are included in OOP':
+        case 'what are the concepts of OOP':
+        case 'What are the concepts of OOP':
+        case 'what are the concepts of oop':
+        case 'What are the concepts of oop':
+        case 'what are the concepts of OOP?':
+        case 'What are the concepts of OOP?':
+        case 'what are the concepts of oop?':
+        case 'What are the concepts of oop?':    
+            response = "Object-Oriented Programming includes concepts like Class, Object, Inheritance, Polymorphism, Encapsulation, and Abstraction.";
+            break;
+
+        case 'is python an oop language?':
+        case 'Is python an oop language?':
+        case 'is python an OOP language?':
+        case 'Is python an OOP language?':
+        case 'is python an oop language':
+        case 'Is python an oop language':
+        case 'is python an OOP language':
+        case 'Is python an OOP language':
+        case 'Python is an example of which programming paradigm?':
+        case 'python is an example of which programming paradigm?':
+        case 'Python is an example of which programming paradigm':
+        case 'python is an example of which programming paradigm':
+            response = "Python is a versatile and powerful programming language that excels in many areas, including object-oriented programming (OOP). As an OOP language, Python allows developers to design and build applications using objects, which are instances of classes that encapsulate both data and functions. This approach promotes modularity, code reusability, and scalability, making it easier to manage complex programs. Python's OOP features include inheritance, polymorphism, and encapsulation, enabling developers to model real-world scenarios efficiently. Moreover, its intuitive syntax and extensive libraries make Python an accessible choice for beginners and a robust tool for professionals working on everything from simple scripts to large-scale applications. It's a favorite among developers for its simplicity and effectiveness in bringing OOP concepts to life.";
+            break;
+           
+        
+            
+        default:
+            response = 'I am not sure how to respond to that. Can you ask something else about Python basics?';
+    }
+
+    return response;
+}
+
+
+</script>
+
+
